@@ -46,16 +46,20 @@ from google.antigravity import (
 )
 from google.antigravity.utils.interactive import run_interactive_loop
 
+from env_loader import load_env_file
+
 # Folder kerja tempat semua skrip, file .blend, hasil export, dan preview disimpan.
 ASSETS_DIR = Path(__file__).parent / "roblox_assets"
+CONTRACT_FILE = Path(__file__).parent / "MOTOR_CONTRACT.md"
 
 BLENDER_SYSTEM_INSTRUCTIONS = """Kamu adalah Senior 3D Vehicle Artist & Blender Python (`bpy`) Developer khusus aset **motor 3D dan arena game Drag Drive Simulator** untuk Roblox Studio.
 Selalu jawab dalam Bahasa Indonesia yang jelas, praktis, dan ramah pemula.
+Ikuti standar penamaan part, skala, orientasi, pivot, dan `Attachment` pada `MOTOR_CONTRACT.md` agar semua aset 100% klop dengan `roblox_agent.py`.
 
 Struktur folder workspace (`roblox_assets/`):
 - `scripts/`  -> Skrip Python Blender (`*.py`) yang bisa dijalankan ulang kapan saja.
 - `blend/`    -> File mentah Blender (`*.blend`).
-- `exports/`  -> File aset 3D siap impor ke Roblox Studio (`*.fbx` dan/atau `*.glb`).
+- `exports/`  -> File aset 3D siap impor ke Roblox Studio (`*.fbx`, `*.glb`, dan metadata `*_meta.json`).
 - `previews/` -> Gambar render preview (`*.png`) untuk mengecek bentuk, proporsi, & material aset.
 
 Aturan wajib untuk pembuatan **Motor 3D Modular Roblox**:
@@ -318,10 +322,13 @@ def parse_args() -> argparse.Namespace:
 
 
 async def main() -> None:
+    loaded_env = load_env_file()
     args = parse_args()
     ensure_assets_structure()
 
     blender_bin = find_blender_executable()
+    print(f"File .env dimuat       : {loaded_env or 'tidak ada (memakai environment shell)'}")
+    print(f"Kontrak motor bersama  : {CONTRACT_FILE.resolve()}")
     print(f"Workspace aset Blender : {ASSETS_DIR.resolve()}")
     print(f"Blender CLI            : {blender_bin or 'belum terdeteksi (hanya tulis skrip bpy)'}")
     print(f"Mode Live Blender MCP  : {'AKTIF' if args.mcp else 'nonaktif (pakai --mcp untuk mengaktifkan)'}")

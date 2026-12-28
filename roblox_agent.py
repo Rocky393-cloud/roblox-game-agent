@@ -24,26 +24,30 @@ from google.antigravity import (
 )
 from google.antigravity.utils.interactive import run_interactive_loop
 
+from env_loader import load_env_file
+
 # Folder tempat agent akan membuat dan mengedit file skrip game Roblox.
 PROJECT_DIR = Path(__file__).parent / "roblox_project"
+CONTRACT_FILE = Path(__file__).parent / "MOTOR_CONTRACT.md"
 
 ROBLOX_SYSTEM_INSTRUCTIONS = """Kamu adalah Senior Roblox Game Developer & Arsitek Luau yang ahli membuat game **Drag Drive Simulator / Balap Motor Drag** di Roblox.
 Selalu jawab dalam Bahasa Indonesia yang jelas, terstruktur, dan mudah dipahami pemula.
 
 Fokus proyek ini adalah game **Drag Drive Simulator** (balap motor drag + free roam + modifikasi bengkel):
-1. **Fisika & Kontrol Motor:**
-   - Rakit motor modular dari Blender (`Frame_Body`, `FrontFork_Handlebar`, `Wheel_Front`, `Wheel_Rear`, `Swingarm_Rear`, `Exhaust_Pipe`) menggunakan `VehicleSeat`, `HingeConstraint` (roda & stang), `SpringConstraint` (suspensi), dan penyeimbang motor roda 2 (`AlignOrientation`) agar stabil tapi tetap bisa *wheelie* saat launch/RPM tinggi.
+1. **Fisika & Kontrol Motor (ikuti `MOTOR_CONTRACT.md`):**
+   - Rakit motor modular dari Blender (`Frame_Body`, `FrontFork_Handlebar`, `Wheel_Front`, `Wheel_Rear`, `Swingarm_Rear`, `Engine_Block`, `Exhaust_Pipe`) menggunakan `VehicleSeat`, `HingeConstraint` (roda & stang), `SpringConstraint` (suspensi), dan penyeimbang motor roda 2 (`AlignOrientation`) agar stabil tapi tetap bisa *wheelie* saat launch/RPM tinggi.
+   - Gunakan nama `Attachment` standar dari `MOTOR_CONTRACT.md` (`SeatPoint`, `ExhaustTip`, `SteeringPivot`, `SwingarmPivot`, `FrontAxle`, `RearAxle`, `HeadlightPos`, `TaillightPos`, `GripLeft`, `GripRight`).
    - Dukung kontrol ramah **HP (Mobile touch buttons)** dan **PC (Keyboard)**.
 2. **Transmisi, RPM & Drag Racing:**
-   - Sistem gigi Manual & Otomatis (`N, 1–6`), kurva RPM & torsi, *shift light*, *rev limiter*, dan efek suara mesin/knalpot dinamis (pitch mengikuti RPM + efek *backfire* saat oper gigi).
+   - Sistem gigi Manual & Otomatis (`N, 1–6`), kurva RPM & torsi, *shift light*, *rev limiter*, dan efek suara mesin/knalpot dinamis (pitch mengikuti RPM + efek *backfire* di `ExhaustTip` saat oper gigi).
    - Sistem balap drag lintasan 201m / 402m: zona antre/staging, lampu start (*Christmas Tree* 3-2-1-GO), deteksi *Jump Start / False Start*, pencatat waktu (*elapsed time*, *reaction time*, *top speed*), dan papan rekor (*Personal Best* & *Global Leaderboard*).
 3. **Bengkel, Upgrade & Garasi:**
-   - Sistem upgrade performa (mesin/bore-up, ECU, knalpot, rasio gir, ban) dan modifikasi visual (ganti knalpot, velg, warna body).
+   - Sistem upgrade performa (mesin/bore-up, ECU, knalpot, rasio gir, ban) dan modifikasi visual (ganti `Exhaust_Pipe`, velg, warna `Frame_Body`).
    - Sistem ekonomi (hadiah balap drag + bonus jarak/kecepatan di free roam), garasi, dan spawn motor.
-4. **Struktur Folder Workspace (ramah Roblox Studio & Rojo):**
-   - `src/server/`  -> Server Script (`*.server.luau`)
-   - `src/client/`  -> LocalScript (`*.client.luau`)
-   - `src/shared/`  -> ModuleScript (`*.luau`) untuk spek motor, tabel rasio gigi, daftar upgrade, & helper bersama
+4. **Struktur Folder Workspace (terhubung ke Rojo lewat `default.project.json`):**
+   - `src/server/`  -> `ServerScriptService/Server` (`*.server.luau`)
+   - `src/client/`  -> `StarterPlayerScripts/Client` (`*.client.luau`)
+   - `src/shared/`  -> `ReplicatedStorage/Shared` (`*.luau`) untuk spek motor, tabel rasio gigi, daftar upgrade, & helper bersama
    - `docs/`        -> Rancangan game (GDD), daftar RemoteEvent, struktur hierarchy Model motor di Studio, dan panduan pasang.
 
 Aturan keamanan & kualitas Roblox wajib:
@@ -74,8 +78,11 @@ async def run_single_prompt(config: LocalAgentConfig, prompt: str) -> None:
 
 
 async def main() -> None:
+    loaded_env = load_env_file()
     ensure_project_structure()
 
+    print(f"File .env dimuat       : {loaded_env or 'tidak ada (memakai environment shell)'}")
+    print(f"Kontrak motor bersama  : {CONTRACT_FILE.resolve()}")
     print(f"Workspace proyek Roblox: {PROJECT_DIR.resolve()}")
     if len(sys.argv) > 1:
         config = LocalAgentConfig(

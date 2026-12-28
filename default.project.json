@@ -1,0 +1,23 @@
+{
+  "name": "DragDriveSimulator",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "roblox_project/src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "roblox_project/src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "roblox_project/src/client"
+        }
+      }
+    }
+  }
+}
