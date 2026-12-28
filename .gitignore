@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+!.env.example
 *.blend1
 .DS_Store
 Thumbs.db
