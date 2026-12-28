@@ -1,9 +1,10 @@
-# Roblox Game & Blender Asset Agents (Google Antigravity SDK)
+# Drag Drive Simulator — Roblox & Blender AI Agents (Google Antigravity SDK)
 
-Paket dua AI agent berbahasa Indonesia berbasis **Google Antigravity Python SDK** (`google-antigravity`) untuk membantu pembuatan game Roblox dari sisi kode maupun aset 3D:
+Paket dua AI agent berbahasa Indonesia berbasis **Google Antigravity Python SDK** (`google-antigravity`) yang sudah disesuaikan khusus untuk membuat game **Drag Drive Simulator (Balap Motor Drag)** di Roblox:
 
-1. **`roblox_agent.py`** — Merancang game & menulis skrip **Luau** siap pakai (struktur ramah Roblox Studio / Rojo).
-2. **`blender_agent.py`** — Membuat aset 3D di **Blender** (skala & polygon budget Roblox, export `.fbx`/`.glb`, render preview `.png` untuk dicek langsung oleh agent, plus dukungan opsional Live Blender via MCP).
+1. **`roblox_agent.py`** — Merancang sistem balap drag 201m/402m, fisika motor, transmisi manual/auto, bengkel upgrade, HUD mobile/PC, & skrip **Luau** (ramah Roblox Studio / Rojo).
+2. **`blender_agent.py`** — Membuat aset **motor 3D modular** di **Blender** (`Frame_Body`, `FrontFork_Handlebar`, `Wheel_Front`, `Wheel_Rear`, `Swingarm_Rear`, `Engine_Block`, `Exhaust_Pipe`) sesuai skala & polygon budget Roblox, lengkap dengan render preview `.png` dan export `.fbx`/`.glb` (plus opsi Live Blender via `--mcp`).
+3. **`PROMPTS.md`** — Kumpulan prompt siap copy-paste dari Tahap 1 sampai Tahap 5 (mulai dari bikin motor bebek/matic/sport drag di Blender sampai sistem balapan & bengkel di Roblox).
 
 ## Persiapan (Laptop / PC)
 
