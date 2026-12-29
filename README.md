@@ -1,18 +1,31 @@
-# Drag Drive Simulator — Roblox & Blender AI Agents (Google Antigravity SDK)
+# Drag Drive Simulator — Roblox & Blender AI Agents
 
-Paket dua AI agent berbahasa Indonesia berbasis **Google Antigravity Python SDK** (`google-antigravity`) yang sudah disesuaikan khusus untuk membuat game **Drag Drive Simulator (Balap Motor Drag)** di Roblox:
+Workspace proyek **Drag Drive Simulator (Balap Motor Drag)** di Roblox dengan aset motor 3D modular dari Blender.
 
-1. **`roblox_agent.py`** — Merancang sistem balap drag 201m/402m, fisika motor, transmisi manual/auto, bengkel upgrade, HUD mobile/PC, & skrip **Luau** (tersinkron ke Roblox Studio via **Rojo** `default.project.json`).
-2. **`blender_agent.py`** — Membuat aset **motor 3D modular** di **Blender** (`Frame_Body`, `FrontFork_Handlebar`, `Wheel_Front`, `Wheel_Rear`, `Swingarm_Rear`, `Engine_Block`, `Exhaust_Pipe`) sesuai skala & polygon budget Roblox, lengkap dengan render preview `.png`, export `.fbx`/`.glb`, dan metadata `*_meta.json` (plus opsi Live Blender via `--mcp`).
-3. **`MOTOR_CONTRACT.md`** — Kontrak standar bersama Blender ↔ Roblox (nama part, pivot/origin, arah hadap, skala stud, `Attachment`, dan struktur hierarchy di Studio).
+## Isi Utama Repo
+1. **`AGENTS.md`** — Aturan proyek otomatis untuk **Antigravity IDE** (otomatis terbaca di setiap chat baru — **tanpa perlu `GEMINI_API_KEY`**).
+2. **`MOTOR_CONTRACT.md`** — Kontrak standar bersama Blender ↔ Roblox (nama 7 part modular, pivot/origin, arah hadap, skala stud, `Attachment`, dan struktur hierarchy di Studio).
+3. **`default.project.json`** — Konfigurasi **Rojo** untuk sinkronisasi otomatis `roblox_project/src/` ke Roblox Studio.
 4. **`PROMPTS.md`** — Kumpulan prompt siap copy-paste dari Tahap 1 sampai Tahap 5.
 5. **Starter Motor 3D Siap Jalan** (di `roblox_assets/scripts/`):
    - **`starter_motor_drag.py`** — Motor drag bebek / ayam jago (biru metalik & hitam doff, velg jari-jari emas, knalpot racing stainless).
    - **`starter_motor_matic_drag.py`** — Motor matic drag / bore-up (merah candy & karbon, velg palang 5 bronze-gold, rumah CVT + shock tabung emas, knalpot brong).
+6. **Opsional — Standalone Python Agents (`roblox_agent.py` & `blender_agent.py`):** Versi mandiri berbasis **Google Antigravity Python SDK** (`google-antigravity`) jika suatu saat ingin dijalankan di luar Antigravity IDE (memerlukan `GEMINI_API_KEY`).
 
 ---
 
-## Persiapan di Laptop / PC
+## Cara Mulai Paling Cepat: Antigravity IDE (Direkomendasikan — Tanpa `GEMINI_API_KEY`)
+
+1. Install **Git**, **Blender**, **Roblox Studio**, dan **Rojo** (CLI + plugin Roblox Studio) di laptop.
+2. Clone lalu buka folder `roblox-game-agent` di **Antigravity IDE** (`AGENTS.md` akan otomatis aktif!).
+3. *(Disarankan)* Aktifkan **Roblox Studio MCP Server** (*Assistant → `...` → Manage MCP Servers → Enable Studio as MCP server* → **Quick Connect** untuk Antigravity).
+4. Jalankan 2 skrip motor starter di Blender (bagian **Tes Cepat** di bawah), lalu mulai kirim prompt satu per satu dari **`PROMPTS.md`** ke panel chat Antigravity IDE.
+
+---
+
+## Persiapan Opsional: Standalone Python Agents (`.env` & `GEMINI_API_KEY`)
+
+Hanya diperlukan jika kamu ingin menjalankan `roblox_agent.py` / `blender_agent.py` secara terpisah di terminal:
 
 1. Buat virtual environment (Python 3.10+) dan install SDK:
    ```bash
